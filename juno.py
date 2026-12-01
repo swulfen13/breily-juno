@@ -4,7 +4,6 @@ import re
 import os
 import sys
 # Server imports
-import urlparse
 import cgi
 
 class Juno(object):
