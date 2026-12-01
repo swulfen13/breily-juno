@@ -759,7 +759,7 @@ def run_dev(addr, port, process_func):
     try:
         srv.serve_forever()
     except:
-        print 'interrupted; exiting juno...'
+        print('interrupted; exiting juno...')
         srv.socket.close()
 
 def run_scgi(addr, port, process_func):
