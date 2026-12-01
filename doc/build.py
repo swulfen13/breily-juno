@@ -5,7 +5,7 @@ dir = os.path.dirname(sys.argv[0]) or '.'
 os.chdir(dir)
 for f in glob.glob('*.md') + glob.glob('*.txt'):
   base = re.search(r'([^\.]*)',f).group(1)
-  print base
+  print(base)
   markdown.markdownFromFile(f, base+'.html')
   
 #if sys.platform=='darwin':

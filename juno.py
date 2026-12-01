@@ -12,8 +12,8 @@ class Juno(object):
         """Takes an optional configuration dictionary. """
         global _hub
         if _hub is not None:
-            print >>sys.stderr, 'Warning: there is already a Juno object created;'
-            print >>sys.stderr, '         you might get some weird behavior.'
+            print('Warning: there is already a Juno object created;', file=sys.stderr)
+            print('         you might get some weird behavior.', file=sys.stderr)
         else: _hub = self
         self.routes = []
         # Find the directory of the user's app, so we can setup static/template_roots
@@ -85,9 +85,9 @@ class Juno(object):
         except:
             traceback = sys.exc_info()[2]
             if traceback is None:
-                print >>sys.stderr, 'Warning: Failed to find current working directory.'
-                print >>sys.stderr, '         Default static_root and template_root'
-                print >>sys.stderr, '         values may not work correctly.'
+                print('Warning: Failed to find current working directory.', file=sys.stderr)
+                print('         Default static_root and template_root', file=sys.stderr)
+                print('         values may not work correctly.', file=sys.stderr)
                 filename = './'
             else:
                 frame = traceback.tb_frame
@@ -179,7 +179,7 @@ class Juno(object):
         """Called when a request is received.  Routes a url to its view.
         Returns a 3-tuple (status_string, headers, body) from 
         JunoResponse.render()."""
-        if config('log'): print '%s request for %s...' %(method, request)
+        if config('log'): print('%s request for %s...' % (method, request))
         req_obj = JunoRequest(kwargs)
         # Set the global response object in case the view wants to use it
         global _response
@@ -188,8 +188,8 @@ class Juno(object):
         if request[-1] != '/': request += '/'
         for route in self.routes:
             if not route.match(request, method): continue
-            if config('log'): print '%s matches, calling %s()...\n' %(
-                route.old_url, route.func.__name__)
+            if config('log'): print('%s matches, calling %s()...\n' % (
+                route.old_url, route.func.__name__))
             # Get the return from the view    
             if config('raise_view_exceptions') or config('use_debugger'):
                 response = route.dispatch(req_obj)
@@ -745,16 +745,16 @@ def _load_middleware(application, middleware_list):
             obj = getattr(__import__(module, None, None, [name]), name)
             application = obj(application, **args)
         except (ImportError, AttributeError):
-            print 'Warning: failed to load middleware %s' % name
+            print('Warning: failed to load middleware %s' % name)
     return application
 
 def run_dev(addr, port, process_func):
     from wsgiref.simple_server import make_server
     app = get_application(process_func)
-    print ''
-    print 'running Juno development server, <C-c> to exit...'
-    print 'connect to 127.0.0.1:%s to use your app...' %port
-    print ''
+    print('')
+    print('running Juno development server, <C-c> to exit...')
+    print('connect to 127.0.0.1:%s to use your app...' % port)
+    print('')
     srv = make_server(addr, port, app)
     try:
         srv.serve_forever()
